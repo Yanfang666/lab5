@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 实验室练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .subtitle {
+            color: #666;
+        }
+        
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        /* 练习1样式 */
+        .canvas-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        canvas {
+            border: 1px solid #ddd;
+            margin: 15px 0;
+            background: #fff;
+        }
+        
+        /* 练习2样式 */
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-label {
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            background: #4a6ee0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #3a5ec0;
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        /* 练习3样式 */
+        .input-group {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .task-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .add-btn {
+            padding: 10px 15px;
+            background-color: #4a6ee0;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .task-list {
+            list-style-type: none;
+        }
+        
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #f9f9f9;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 3px solid #4a6ee0;
+        }
+        
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML5 实验室练习</h1>
+        <p class="subtitle">Canvas笑脸绘制 · 地理位置获取 · 本地存储待办事项</p>
+    </header>
+    
+    <!-- 练习1内容 -->
+    <section id="exercise1">
+        <h2>练习1: Canvas 笑脸绘制</h2>
+        <div class="canvas-container">
+            <canvas id="smileyCanvas" width="400" height="400"></canvas>
+            <p>笑脸已成功绘制在Canvas上！</p>
+        </div>
+    </section>
+    
+    <!-- 练习2内容 -->
+    <section id="exercise2">
+        <h2>练习2: HTML5 Geolocation 地理位置</h2>
+        <div class="info-item">
+            <span class="info-label">纬度:</span>
+            <span id="latitude">--</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">经度:</span>
+            <span id="longitude">--</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">精度:</span>
+            <span id="accuracy">--</span>
+        </div>
+        
+        <button id="getLocationBtn" class="btn">获取地理位置</button>
+        
+        <div id="statusMessage" class="status"></div>
+    </section>
+    
+    <!-- 练习3内容 -->
+    <section id="exercise3">
+        <h2>练习3: 本地存储待办事项</h2>
+        <div class="input-group">
+            <input type="text" id="taskInput" class="task-input" placeholder="输入新任务...">
+            <button id="addTaskBtn" class="add-btn">添加任务</button>
+        </div>
+        <ul id="taskList" class="task-list">
+            <!-- 任务将动态添加到这里 -->
+        </ul>
+    </section>
+    
+    <footer>
+        <p>HTML5 实验室练习 &copy; 2023</p>
+    </footer>
+
+    <script>
+        // 练习1: Canvas笑脸绘制
+        const canvas = document.getElementById('smileyCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function drawSmiley() {
+            // 绘制脸部（黄色圆形）
+            ctx.beginPath();
+            ctx.arc(200, 200, 150, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFD700';
+            ctx.fill();
+            ctx.strokeStyle = '#FFA500';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            
+            // 绘制眼睛
+            ctx.beginPath();
+            ctx.arc(150, 160, 25, 0, Math.PI * 2);
+            ctx.arc(250, 160, 25, 0, Math.PI * 2);
+            ctx.fillStyle = '#333';
+            ctx.fill();
+            
+            // 绘制瞳孔
+            ctx.beginPath();
+            ctx.arc(150, 160, 10, 0, Math.PI * 2);
+            ctx.arc(250, 160, 10, 0, Math.PI * 2);
+            ctx.fillStyle = 'white';
+            ctx.fill();
+            
+            // 绘制嘴巴（微笑）
+            ctx.beginPath();
+            ctx.arc(200, 220, 80, 0, Math.PI);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+            
+            // 绘制文字
+            ctx.font = '20px Arial';
+            ctx.fillStyle = '#333';
+            ctx.textAlign = 'center';
+            ctx.fillText('The Canvas brought me to life!', 200, 350);
+        }
+        
+        // 初始化绘制笑脸
+        drawSmiley();
+        
+        // 练习2: HTML5 Geolocation
+        const getLocationBtn = document.getElementById('getLocationBtn');
+        const latitudeElement = document.getElementById('latitude');
+        const longitudeElement = document.getElementById('longitude');
+        const accuracyElement = document.getElementById('accuracy');
+        const statusMessage = document.getElementById('statusMessage');
+        
+        // 检查浏览器是否支持Geolocation API
+        if (!navigator.geolocation) {
+            statusMessage.textContent = "您的浏览器不支持地理位置功能。";
+            statusMessage.className = "status error";
+            getLocationBtn.disabled = true;
+        }
+        
+        getLocationBtn.addEventListener('click', function() {
+            statusMessage.textContent = "正在获取位置信息...";
+            statusMessage.className = "status info";
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const coords = position.coords;
+                    latitudeElement.textContent = coords.latitude.toFixed(6);
+                    longitudeElement.textContent = coords.longitude.toFixed(6);
+                    accuracyElement.textContent = `${coords.accuracy} 米`;
+                    statusMessage.textContent = "位置信息获取成功！";
+                    statusMessage.className = "status success";
+                },
+                function(error) {
+                    let errorMessage = "获取位置信息失败: ";
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage += "用户拒绝了位置请求。";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage += "位置信息不可用。";
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage += "位置请求超时。";
+                            break;
+                        default:
+                            errorMessage += "发生未知错误。";
+                    }
+                    statusMessage.textContent = errorMessage;
+                    statusMessage.className = "status error";
+                }
+            );
+        });
+        
+        // 练习3: 本地存储待办事项
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+        
+        // 页面加载时从localStorage加载任务
+        document.addEventListener('DOMContentLoaded', loadTasks);
+        
+        // 添加任务事件
+        addTaskBtn.addEventListener('click', addTask);
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+        
+        // 添加新任务
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            
+            if (taskText === '') {
+                alert('请输入任务内容！');
+                return;
+            }
+            
+            // 创建任务对象
+            const task = {
+                id: Date.now(),
+                text: taskText,
+                completed: false
+            };
+            
+            // 添加到UI
+            addTaskToUI(task);
+            
+            // 保存到localStorage
+            saveTaskToStorage(task);
+            
+            // 清空输入框
+            taskInput.value = '';
+            taskInput.focus();
+        }
+        
+        // 将任务添加到UI
+        function addTaskToUI(task) {
+            const li = document.createElement('li');
+            li.className = 'task-item';
+            li.dataset.id = task.id;
+            
+            li.innerHTML = `
+                <span>${task.text}</span>
+                <button class="delete-btn">删除</button>
+            `;
+            
+            // 添加删除功能
+            li.querySelector('.delete-btn').addEventListener('click', function() {
+                deleteTask(task.id, li);
+            });
+            
+            taskList.appendChild(li);
+            
+            // 如果存在空消息则移除
+            const emptyMsg = document.querySelector('.empty-message');
+            if (emptyMsg) {
+                emptyMsg.remove();
+            }
+        }
+        
+        // 删除任务
+        function deleteTask(id, element) {
+            // 从UI中移除
+            element.remove();
+            
+            // 从localStorage中移除
+            removeTaskFromStorage(id);
+            
+            // 如果没有任务，显示空消息
+            if (taskList.children.length === 0) {
+                showEmptyMessage();
+            }
+        }
+        
+        // 保存任务到localStorage
+        function saveTaskToStorage(task) {
+            let tasks = getTasksFromStorage();
+            tasks.push(task);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+        
+        // 从localStorage获取任务
+        function getTasksFromStorage() {
+            let tasks;
+            if (localStorage.getItem('tasks') === null) {
+                tasks = [];
+            } else {
+                tasks = JSON.parse(localStorage.getItem('tasks'));
+            }
+            return tasks;
+        }
+        
+        // 从localStorage加载任务
+        function loadTasks() {
+            let tasks = getTasksFromStorage();
+            
+            if (tasks.length === 0) {
+                showEmptyMessage();
+                return;
+            }
+            
+            tasks.forEach(task => {
+                addTaskToUI(task);
+            });
+        }
+        
+        // 从localStorage移除任务
+        function removeTaskFromStorage(id) {
+            let tasks = getTasksFromStorage();
+            tasks = tasks.filter(task => task.id !== id);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+        
+        // 显示空消息
+        function showEmptyMessage() {
+            const emptyMsg = document.createElement('p');
+            emptyMsg.className = 'empty-message';
+            emptyMsg.textContent = '还没有任务，添加一个开始吧！';
+            taskList.appendChild(emptyMsg);
+        }
+    </script>
+</body>
+</html>
